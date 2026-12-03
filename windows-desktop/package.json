@@ -1,0 +1,62 @@
+{
+  "name": "energy-test-windows",
+  "version": "1.0.1",
+  "private": true,
+  "description": "NRcan CEC DOE 節能測試 Windows 桌面程式",
+  "author": "Energy Test Workspace",
+  "repository": "https://github.com/jaytwn6210/NRcan-Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-app": "node prepare-app.cjs",
+    "start": "npm run prepare-app && electron .",
+    "build:dir": "npm run prepare-app && electron-builder --win --dir",
+    "build": "npm run prepare-app && electron-builder --win portable",
+    "build:installer": "npm run prepare-app && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "tw.energytest.nrcan-cec-doe",
+    "productName": "NRcan CEC DOE 節能測試",
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "files": [
+      "app.html",
+      "assets/**/*",
+      "desktop-bridge.js",
+      "updater.cjs",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "NRcan--Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "artifactName": "NRcan--Windows-Setup-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "jaytwn6210",
+      "repo": "NRcan-Windows"
+    }
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller": true
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

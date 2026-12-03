@@ -1,0 +1,18 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('desktopWordFiles', {
+  choose: () => ipcRenderer.invoke('word:choose'),
+  read: filePath => ipcRenderer.invoke('word:read', filePath),
+  write: request => ipcRenderer.invoke('word:write', request),
+  isDesktop: true
+});
+
+contextBridge.exposeInMainWorld('desktopApp', {
+  getInfo: () => ipcRenderer.invoke('app:info'),
+  checkForUpdates: () => ipcRenderer.invoke('update:check'),
+  onUpdateStatus: callback => {
+    const listener = (_event, status) => callback(status);
+    ipcRenderer.on('update:status', listener);
+    return () => ipcRenderer.removeListener('update:status', listener);
+  }
+});
