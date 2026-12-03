@@ -1,6 +1,6 @@
 const assert = require('assert');
 const { EventEmitter } = require('events');
-const { createUpdateManager, CHECK_INTERVAL_MS } = require('../updater.cjs');
+const { createUpdateManager, CHECK_INTERVAL_MS, INSTALL_HANDOFF_DELAY_MS } = require('../updater.cjs');
 
 function fixture({ env = {}, packaged = true, answer = 1 } = {}) {
   const handlers = new Map();
@@ -42,11 +42,20 @@ async function nextTick() { await new Promise(resolve => setImmediate(resolve));
 
   const available = fixture({ env: { NRCAN_UPDATE_FEED_URL: 'http://127.0.0.1:8765/', NRCAN_UPDATE_TEST_AUTO_ACCEPT: '1' } });
   available.updater.checkForUpdates = async () => available.updater.emit('update-available', { version: '1.0.1' });
-  available.updater.downloadUpdate = async () => available.updater.emit('update-downloaded', { version: '1.0.1' });
+  available.updater.downloadUpdate = async () => {
+    available.updater.emit('download-progress', { percent: 42.5, transferred: 425, total: 1000 });
+    assert.deepEqual(available.manager.getStatus(), {
+      state: 'downloading', message: '正在下載更新 42%', version: '1.0.1', percent: 42.5, transferred: 425, total: 1000
+    });
+    available.updater.emit('update-downloaded', { version: '1.0.1' });
+  };
   await available.manager.check();
   await nextTick();
+  assert.equal(available.manager.getStatus().state, 'installing');
+  assert.equal(available.timers[0].delay, INSTALL_HANDOFF_DELAY_MS);
+  assert.equal(available.updater.installed, undefined);
+  available.timers[0].callback();
   assert.deepEqual(available.updater.installed, { silent: true, forceRunAfter: false });
-  assert.equal(available.manager.getStatus().state, 'ready');
 
   const deferred = fixture();
   deferred.updater.emit('update-available', { version: '1.0.1' });

@@ -1,6 +1,7 @@
 const { URL } = require('url');
 
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
+const INSTALL_HANDOFF_DELAY_MS = 1000;
 
 function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, env = process.env, schedule = setTimeout, repeat = setInterval }) {
   const supported = app.isPackaged && !env.PORTABLE_EXECUTABLE_FILE;
@@ -10,8 +11,8 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
   let checking = false;
   let downloading = false;
 
-  function setStatus(state, message, version) {
-    status = { state, message, ...(version ? { version } : {}) };
+  function setStatus(state, message, details = {}) {
+    status = { state, message, ...details };
     for (const window of getWindows()) {
       if (!window.isDestroyed()) window.webContents.send('update:status', status);
     }
@@ -39,10 +40,16 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
       downloading = false;
     });
     autoUpdater.on('download-progress', progress => {
-      setStatus('downloading', `正在下載更新 ${Math.floor(progress.percent || 0)}%`);
+      const percent = Math.max(0, Math.min(100, Number(progress.percent) || 0));
+      setStatus('downloading', `正在下載更新 ${Math.floor(percent)}%`, {
+        version: status.version,
+        percent,
+        transferred: progress.transferred,
+        total: progress.total
+      });
     });
     autoUpdater.on('update-available', async info => {
-      setStatus('available', `發現新版 v${info.version}`, info.version);
+      setStatus('available', `發現新版 v${info.version}`, { version: info.version });
       const accepted = testAutoAccept || (await dialog.showMessageBox({
         type: 'info',
         title: '有可用更新',
@@ -54,7 +61,7 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
       })).response === 0;
       if (!accepted || downloading) return;
       downloading = true;
-      setStatus('downloading', `正在下載 v${info.version}`, info.version);
+      setStatus('downloading', `正在下載 v${info.version}`, { version: info.version, percent: 0 });
       try {
         await autoUpdater.downloadUpdate();
       } catch (error) {
@@ -66,7 +73,7 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
     });
     autoUpdater.on('update-downloaded', async info => {
       autoUpdater.autoInstallOnAppQuit = true;
-      setStatus('ready', `新版 v${info.version} 已下載`, info.version);
+      setStatus('ready', `新版 v${info.version} 已下載`, { version: info.version });
       const accepted = testAutoAccept || (await dialog.showMessageBox({
         type: 'info',
         title: '更新已就緒',
@@ -76,14 +83,23 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
         defaultId: 0,
         cancelId: 1
       })).response === 0;
-      if (accepted) autoUpdater.quitAndInstall(testAutoAccept, !testAutoAccept);
-      else setStatus('ready', `新版 v${info.version} 將於關閉程式時安裝`, info.version);
+      if (accepted) {
+        setStatus('installing', `正在啟動 v${info.version} 安裝程式`, { version: info.version });
+        schedule(() => {
+          try {
+            autoUpdater.quitAndInstall(testAutoAccept, !testAutoAccept);
+          } catch (error) {
+            console.error('UPDATE INSTALL ERROR:', error);
+            setStatus('error', '無法啟動安裝程式，仍可正常使用並稍後重試');
+          }
+        }, INSTALL_HANDOFF_DELAY_MS);
+      } else setStatus('ready', `新版 v${info.version} 將於關閉程式時安裝`, { version: info.version });
     });
   }
 
   async function check() {
     if (!supported) return status;
-    if (checking || downloading) return status;
+    if (checking || downloading || status.state === 'installing') return status;
     checking = true;
     setStatus('checking', '正在檢查更新');
     try {
@@ -108,4 +124,4 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
   };
 }
 
-module.exports = { createUpdateManager, CHECK_INTERVAL_MS };
+module.exports = { createUpdateManager, CHECK_INTERVAL_MS, INSTALL_HANDOFF_DELAY_MS };

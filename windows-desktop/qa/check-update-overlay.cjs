@@ -1,0 +1,68 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const elements = [];
+function element(tag) {
+  const node = {
+    tag, style: {}, children: [], listeners: {}, attributes: {},
+    append(...children) { this.children.push(...children); },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    removeAttribute(name) { delete this.attributes[name]; if (name === 'value') this.value = undefined; },
+    addEventListener(name, listener) { this.listeners[name] = listener; }
+  };
+  elements.push(node);
+  return node;
+}
+
+const aside = element('aside');
+const body = element('body');
+let onReady;
+let onStatus;
+let checks = 0;
+const document = {
+  body,
+  documentElement: { dataset: {} },
+  querySelector: selector => selector === 'aside' ? aside : null,
+  createElement: element,
+  addEventListener: (name, listener) => { if (name === 'DOMContentLoaded') onReady = listener; }
+};
+const window = {
+  desktopWordFiles: { isDesktop: true },
+  desktopApp: {
+    getInfo: async () => ({ version: '1.0.3', updatesSupported: true, updateStatus: { state: 'idle', message: '準備檢查更新' } }),
+    checkForUpdates: async () => { checks++; },
+    onUpdateStatus: listener => { onStatus = listener; }
+  }
+};
+
+vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'desktop-bridge.js'), 'utf8'), { window, document });
+onReady();
+
+(async () => {
+  await new Promise(resolve => setImmediate(resolve));
+  const panel = elements.find(node => node.className === 'desktop-update-progress');
+  const button = elements.find(node => node.tag === 'button' && node.textContent === '檢查更新');
+  assert(panel && button);
+  assert.equal(panel.style.display, 'none');
+
+  button.listeners.click();
+  assert.equal(checks, 1);
+  assert.equal(panel.style.display, 'block');
+  assert.equal(panel.children[0].textContent, '正在檢查更新');
+
+  onStatus({ state: 'downloading', message: '正在下載更新 42%', version: '1.0.3', percent: 42.5, transferred: 4250000, total: 10000000 });
+  assert.equal(panel.style.display, 'block');
+  assert.equal(panel.children[2].value, 42.5);
+  assert.match(panel.children[3].textContent, /MB/);
+
+  onStatus({ state: 'installing', message: '正在啟動 v1.0.3 安裝程式', version: '1.0.3' });
+  assert.equal(panel.children[2].value, undefined);
+  assert.match(panel.children[3].textContent, /Windows 安裝程式/);
+
+  onStatus({ state: 'current', message: '已是最新版本' });
+  assert.equal(panel.style.display, 'none');
+  assert.equal(button.disabled, false);
+  console.log('PASS: centered update progress handles checking, download percent, installer handoff, and completion.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

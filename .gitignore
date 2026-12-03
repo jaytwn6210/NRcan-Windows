@@ -22,4 +22,5 @@
 /windows-desktop/qa/*
 !/windows-desktop/qa/check-desktop-build.cjs
 !/windows-desktop/qa/check-updater.cjs
+!/windows-desktop/qa/check-update-overlay.cjs
 !/windows-desktop/qa/local-update-feed.cjs
