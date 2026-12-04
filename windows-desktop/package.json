@@ -1,6 +1,6 @@
 {
   "name": "energy-test-windows",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "NRcan CEC DOE 節能測試 Windows 桌面程式",
   "author": "Energy Test Workspace",
@@ -27,6 +27,9 @@
       "assets/**/*",
       "desktop-bridge.js",
       "updater.cjs",
+      "project-core.js",
+      "project-store.cjs",
+      "report-save.cjs",
       "main.cjs",
       "preload.cjs",
       "package.json"

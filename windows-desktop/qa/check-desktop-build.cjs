@@ -22,8 +22,11 @@ assert.strictEqual(generated.replace(marker, '').replace(layoutMarker, ''), orig
 assert(main.includes("ipcMain.handle('word:choose'"));
 assert(main.includes("ipcMain.handle('word:read'"));
 assert(main.includes("ipcMain.handle('word:write'"));
+assert(main.includes("ipcMain.handle('report:save'"));
 assert(main.includes('allowedWordFiles.has(resolved)'), 'Word 讀寫必須限於使用者已選檔案。');
 assert(preload.includes("contextBridge.exposeInMainWorld('desktopWordFiles'"));
+assert(preload.includes("contextBridge.exposeInMainWorld('desktopReports'"));
+assert(fs.existsSync(path.resolve(desktopRoot, 'report-save.cjs')));
 assert(bridge.includes("Object.defineProperty(window, 'showOpenFilePicker'"));
 assert(bridge.includes("return 'granted'"));
 assert(fs.statSync(executable).size > 10 * 1024 * 1024, 'Windows 主程式不存在或封裝不完整。');

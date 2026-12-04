@@ -16,3 +16,13 @@ contextBridge.exposeInMainWorld('desktopApp', {
     return () => ipcRenderer.removeListener('update:status', listener);
   }
 });
+
+contextBridge.exposeInMainWorld('desktopProjects', {
+  list: () => ipcRenderer.invoke('project:list'),
+  load: id => ipcRenderer.invoke('project:load', id),
+  save: project => ipcRenderer.invoke('project:save', project)
+});
+
+contextBridge.exposeInMainWorld('desktopReports', {
+  save: request => ipcRenderer.invoke('report:save', request)
+});

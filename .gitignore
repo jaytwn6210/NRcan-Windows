@@ -23,4 +23,11 @@
 !/windows-desktop/qa/check-desktop-build.cjs
 !/windows-desktop/qa/check-updater.cjs
 !/windows-desktop/qa/check-update-overlay.cjs
+!/windows-desktop/qa/check-project-workspace.cjs
+!/windows-desktop/qa/check-html-smoke.cjs
+!/windows-desktop/qa/check-two-discharge.cjs
+!/windows-desktop/qa/check-tds-report.cjs
+!/windows-desktop/qa/check-project-switch.cjs
+!/windows-desktop/qa/mock-project-preload.cjs
+!/windows-desktop/qa/check-report-save.cjs
 !/windows-desktop/qa/local-update-feed.cjs
