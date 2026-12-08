@@ -43,23 +43,39 @@ onReady();
 (async () => {
   await new Promise(resolve => setImmediate(resolve));
   const panel = elements.find(node => node.className === 'desktop-update-progress');
+  const styles = elements.find(node => node.tag === 'style');
   const button = elements.find(node => node.tag === 'button' && node.textContent === '檢查更新');
-  assert(panel && button);
+  assert(panel && button && styles);
+  assert.match(styles.textContent, /transition:width/);
+  assert.match(styles.textContent, /desktop-update-sheen/);
   assert.equal(panel.style.display, 'none');
 
   button.listeners.click();
   assert.equal(checks, 1);
   assert.equal(panel.style.display, 'block');
-  assert.equal(panel.children[0].textContent, '正在檢查更新');
+  assert.equal(panel.children[1].textContent, '正在檢查更新');
 
-  onStatus({ state: 'downloading', message: '正在下載更新 42%', version: '1.0.3', percent: 42.5, transferred: 4250000, total: 10000000 });
+  onStatus({ state: 'downloading', message: '正在下載 v1.0.3', version: '1.0.3' });
+  assert.equal(panel.children[3].textContent, '—');
+  assert.equal(panel.children[5].children[3].children[1].textContent, '計算中');
+
+  onStatus({ state: 'downloading', message: '正在下載更新 42%', version: '1.0.3', percent: 99, transferred: 4250000, total: 10000000, bytesPerSecond: 1000000 });
   assert.equal(panel.style.display, 'block');
-  assert.equal(panel.children[2].value, 42.5);
-  assert.match(panel.children[3].textContent, /MB/);
+  assert.equal(panel.children[3].textContent, '42.5%');
+  assert.equal(panel.children[4].children[0].style.width, '42.5%');
+  assert.deepEqual(panel.children[5].children.map(item => item.children[1].textContent), ['4.3 MB', '10.0 MB', '1.0 MB/s', '6 秒']);
+
+  onStatus({ state: 'verifying', message: '下載完成，正在驗證檔案', transferred: 10000000, total: 10000000 });
+  assert.equal(panel.children[1].textContent, '正在驗證下載檔案');
+  assert.equal(panel.children[3].textContent, '100.0%');
+
+  onStatus({ state: 'ready', message: '新版 v1.0.3 已下載', version: '1.0.3' });
+  assert.equal(panel.children[1].textContent, '下載完成，更新已就緒');
+  assert.equal(panel.children[7].style.display, 'inline-block');
 
   onStatus({ state: 'installing', message: '正在啟動 v1.0.3 安裝程式', version: '1.0.3' });
-  assert.equal(panel.children[2].value, undefined);
-  assert.match(panel.children[3].textContent, /Windows 安裝程式/);
+  assert.equal(panel.children[4].style.display, 'none');
+  assert.match(panel.children[6].textContent, /Windows 安裝程式/);
 
   onStatus({ state: 'current', message: '已是最新版本' });
   assert.equal(panel.style.display, 'none');

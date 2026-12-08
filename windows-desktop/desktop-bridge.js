@@ -92,42 +92,132 @@
     button.textContent = '檢查更新';
     button.disabled = true;
     button.style.cssText = 'padding:5px 10px;border:1px solid #aebbc4;border-radius:5px;background:#fff;color:#153e5c;cursor:pointer';
+    const updateStyles = document.createElement('style');
+    updateStyles.textContent = `
+      .desktop-update-progress{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;width:min(470px,calc(100vw - 32px));box-sizing:border-box;padding:28px;border:1px solid #4c7088;border-radius:20px;background:linear-gradient(145deg,#102638,#142f43 62%,#183a4c);box-shadow:0 24px 70px #09223488,0 0 0 6px #a6e9ed1a;color:#f5fcff;font:14px/1.5 Arial,sans-serif}
+      .desktop-update-progress *{box-sizing:border-box}
+      .desktop-update-kicker{display:flex;align-items:center;gap:9px;color:#9fe7e8;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+      .desktop-update-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:#5fe2d9;box-shadow:0 0 14px #5fe2d9;animation:desktop-update-pulse 1.7s ease-in-out infinite}
+      .desktop-update-title{display:block;margin:14px 0 5px;font-size:22px;line-height:1.3;letter-spacing:.01em}
+      .desktop-update-message{min-height:23px;color:#b8cdd9}
+      .desktop-update-percent{margin:20px 0 8px;font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#ecffff}
+      .desktop-update-track{overflow:hidden;height:13px;border:1px solid #5a8095;border-radius:100px;background:#081c2b}
+      .desktop-update-fill{position:relative;overflow:hidden;width:0;height:100%;border-radius:100px;background:linear-gradient(90deg,#2c9de6,#4bdfd0);box-shadow:0 0 18px #48d8dc99;transition:width .35s ease-out}
+      .desktop-update-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,#ffffff88 50%,transparent 85%);transform:translateX(-100%);animation:desktop-update-sheen 1.9s linear infinite}
+      .desktop-update-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
+      .desktop-update-metric{padding:10px 12px;border:1px solid #49687b;border-radius:10px;background:#ffffff0b}
+      .desktop-update-metric-label{display:block;color:#a9c0ce;font-size:11px}
+      .desktop-update-metric-value{display:block;margin-top:3px;color:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+      .desktop-update-note{margin-top:17px;color:#a9c0ce;font-size:12px}
+      .desktop-update-dismiss{margin-top:18px;padding:8px 15px;border:1px solid #72d8dd;border-radius:8px;background:#1c6474;color:#fff;font:inherit;cursor:pointer}
+      .desktop-update-dismiss:hover{background:#26798a}
+      @keyframes desktop-update-sheen{to{transform:translateX(100%)}}
+      @keyframes desktop-update-pulse{50%{opacity:.35;box-shadow:0 0 3px #5fe2d9}}
+      @media(prefers-reduced-motion:reduce){.desktop-update-fill{transition:none}.desktop-update-fill::after,.desktop-update-kicker::before{animation:none}}
+    `;
+    document.body.append(updateStyles);
     const progressPanel = document.createElement('div');
     progressPanel.className = 'desktop-update-progress';
     progressPanel.setAttribute('role', 'status');
     progressPanel.setAttribute('aria-live', 'polite');
-    progressPanel.style.cssText = 'display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:24px;border:1px solid #9cb7c9;border-radius:12px;background:#fff;box-shadow:0 12px 40px #16364d55;color:#153e5c;font:15px/1.5 Arial,sans-serif;text-align:center';
+    progressPanel.style.display = 'none';
+    const progressKicker = document.createElement('div');
+    progressKicker.className = 'desktop-update-kicker';
+    progressKicker.textContent = 'NRcan Windows Update';
     const progressTitle = document.createElement('strong');
-    progressTitle.style.cssText = 'display:block;font-size:18px;margin-bottom:10px';
+    progressTitle.className = 'desktop-update-title';
     const progressMessage = document.createElement('div');
-    const progressBar = document.createElement('progress');
-    progressBar.max = 100;
-    progressBar.style.cssText = 'display:block;width:100%;height:16px;margin:16px 0 10px';
-    const progressDetail = document.createElement('div');
-    progressDetail.style.cssText = 'font-size:12px;color:#607589';
-    progressPanel.append(progressTitle, progressMessage, progressBar, progressDetail);
+    progressMessage.className = 'desktop-update-message';
+    const progressPercent = document.createElement('div');
+    progressPercent.className = 'desktop-update-percent';
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'desktop-update-track';
+    progressTrack.setAttribute('role', 'progressbar');
+    progressTrack.setAttribute('aria-valuemin', '0');
+    progressTrack.setAttribute('aria-valuemax', '100');
+    const progressFill = document.createElement('div');
+    progressFill.className = 'desktop-update-fill';
+    progressTrack.append(progressFill);
+    const metrics = document.createElement('div');
+    metrics.className = 'desktop-update-metrics';
+    function addMetric(label) {
+      const item = document.createElement('div');
+      item.className = 'desktop-update-metric';
+      const caption = document.createElement('span');
+      caption.className = 'desktop-update-metric-label';
+      caption.textContent = label;
+      const value = document.createElement('strong');
+      value.className = 'desktop-update-metric-value';
+      item.append(caption, value);
+      metrics.append(item);
+      return value;
+    }
+    const downloadedValue = addMetric('已下載容量');
+    const totalValue = addMetric('總容量');
+    const speedValue = addMetric('下載速度');
+    const remainingValue = addMetric('預估剩餘時間');
+    const progressNote = document.createElement('div');
+    progressNote.className = 'desktop-update-note';
+    const dismissButton = document.createElement('button');
+    dismissButton.type = 'button';
+    dismissButton.className = 'desktop-update-dismiss';
+    dismissButton.textContent = '繼續使用程式';
+    progressPanel.append(progressKicker, progressTitle, progressMessage, progressPercent, progressTrack, metrics, progressNote, dismissButton);
     document.body.append(progressPanel);
     let updatesSupported = false;
     let receivedUpdateEvent = false;
+    let readyDismissed = false;
+    const bytesText = bytes => Number.isFinite(Number(bytes)) && Number(bytes) >= 0
+      ? `${(Number(bytes) / 1000000).toFixed(1)} MB` : '計算中';
+    const timeText = seconds => {
+      if (!Number.isFinite(seconds) || seconds < 0) return '計算中';
+      const minutes = Math.floor(seconds / 60);
+      const remainder = Math.ceil(seconds % 60);
+      return minutes > 0 ? `${minutes} 分 ${remainder} 秒` : `${remainder} 秒`;
+    };
+    dismissButton.addEventListener('click', () => {
+      readyDismissed = true;
+      progressPanel.style.display = 'none';
+    });
     function renderUpdate(update) {
       status.textContent = update.message;
-      const active = ['checking', 'downloading', 'installing'].includes(update.state);
+      if (update.state === 'downloading') readyDismissed = false;
+      const active = ['checking', 'downloading', 'verifying', 'ready', 'installing'].includes(update.state);
       button.disabled = !updatesSupported || active;
-      progressPanel.style.display = active ? 'block' : 'none';
+      progressPanel.style.display = active && !(update.state === 'ready' && readyDismissed) ? 'block' : 'none';
       if (!active) return;
-      progressTitle.textContent = update.state === 'checking' ? '正在檢查更新' : update.state === 'installing' ? '正在安裝更新' : update.version ? `正在下載 v${update.version}` : '正在下載更新';
+      progressPanel.setAttribute('data-state', update.state);
+      progressTitle.textContent = update.state === 'checking' ? '正在檢查更新'
+        : update.state === 'verifying' ? '正在驗證下載檔案'
+        : update.state === 'ready' ? '下載完成，更新已就緒'
+        : update.state === 'installing' ? '正在啟動安裝程式'
+        : update.version ? `正在下載 v${update.version}` : '正在下載更新';
       progressMessage.textContent = update.message;
-      if (update.state === 'downloading' && Number.isFinite(update.percent)) {
-        progressBar.value = update.percent;
-        progressDetail.textContent = update.total > 0
-          ? `${((Number(update.transferred) || 0) / 1048576).toFixed(1)} / ${(update.total / 1048576).toFixed(1)} MB，下載期間可繼續使用程式`
-          : '下載期間可繼續使用程式';
-      } else {
-        progressBar.removeAttribute('value');
-        progressDetail.textContent = update.state === 'installing'
-          ? '程式即將關閉，接著由 Windows 安裝程式顯示安裝進度。'
-          : '正在連線確認是否有新版，請稍候。';
-      }
+      const isTransfer = update.state === 'downloading' || update.state === 'verifying';
+      progressPercent.style.display = progressTrack.style.display = metrics.style.display = isTransfer ? 'block' : 'none';
+      metrics.style.display = isTransfer ? 'grid' : 'none';
+      dismissButton.style.display = update.state === 'ready' ? 'inline-block' : 'none';
+      progressNote.textContent = update.state === 'checking' ? '正在連線確認版本，主程式可繼續使用。'
+        : update.state === 'verifying' ? '下載已完成，正在確認更新檔案可用。'
+        : update.state === 'ready' ? '可選擇立即安裝，或稍後關閉程式時安裝。'
+        : update.state === 'installing' ? '程式即將關閉，接著由 Windows 安裝程式接手。'
+        : '下載期間可繼續使用主程式。';
+      if (!isTransfer) return;
+      const transferred = Number(update.transferred);
+      const total = Number(update.total);
+      const speed = Number(update.bytesPerSecond);
+      const actualPercent = total > 0 && Number.isFinite(transferred)
+        ? Math.max(0, Math.min(100, transferred / total * 100))
+        : Number.isFinite(update.percent) ? Math.max(0, Math.min(100, update.percent)) : NaN;
+      progressPercent.textContent = Number.isFinite(actualPercent) ? `${actualPercent.toFixed(1)}%` : '—';
+      progressFill.style.width = `${Number.isFinite(actualPercent) ? actualPercent : 0}%`;
+      if (Number.isFinite(actualPercent)) progressTrack.setAttribute('aria-valuenow', actualPercent.toFixed(1));
+      else progressTrack.removeAttribute('aria-valuenow');
+      downloadedValue.textContent = Number.isFinite(transferred) && transferred >= 0 ? bytesText(transferred) : '計算中';
+      totalValue.textContent = total > 0 ? bytesText(total) : '計算中';
+      speedValue.textContent = speed > 0 ? `${bytesText(speed)}/s` : '計算中';
+      remainingValue.textContent = total > 0 && speed > 0 && Number.isFinite(transferred)
+        ? timeText(Math.max(0, total - transferred) / speed) : '計算中';
     }
     button.addEventListener('click', () => {
       renderUpdate({ state: 'checking', message: '正在檢查更新' });

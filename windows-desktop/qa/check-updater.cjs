@@ -43,10 +43,12 @@ async function nextTick() { await new Promise(resolve => setImmediate(resolve));
   const available = fixture({ env: { NRCAN_UPDATE_FEED_URL: 'http://127.0.0.1:8765/', NRCAN_UPDATE_TEST_AUTO_ACCEPT: '1' } });
   available.updater.checkForUpdates = async () => available.updater.emit('update-available', { version: '1.0.1' });
   available.updater.downloadUpdate = async () => {
-    available.updater.emit('download-progress', { percent: 42.5, transferred: 425, total: 1000 });
+    available.updater.emit('download-progress', { percent: 42.5, transferred: 425, total: 1000, bytesPerSecond: 200 });
     assert.deepEqual(available.manager.getStatus(), {
-      state: 'downloading', message: '正在下載更新 42%', version: '1.0.1', percent: 42.5, transferred: 425, total: 1000
+      state: 'downloading', message: '正在下載更新 42%', version: '1.0.1', percent: 42.5, transferred: 425, total: 1000, bytesPerSecond: 200
     });
+    available.updater.emit('download-progress', { percent: 100, transferred: 1000, total: 1000, bytesPerSecond: 200 });
+    assert.equal(available.manager.getStatus().state, 'verifying');
     available.updater.emit('update-downloaded', { version: '1.0.1' });
   };
   await available.manager.check();

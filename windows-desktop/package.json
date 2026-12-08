@@ -1,6 +1,6 @@
 {
   "name": "energy-test-windows",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "NRcan CEC DOE 節能測試 Windows 桌面程式",
   "author": "Energy Test Workspace",
@@ -44,7 +44,8 @@
       "artifactName": "NRcan--Windows.${ext}"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
       "perMachine": false,
       "runAfterFinish": false,
       "artifactName": "NRcan--Windows-Setup-${version}.${ext}"

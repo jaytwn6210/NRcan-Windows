@@ -41,11 +41,13 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
     });
     autoUpdater.on('download-progress', progress => {
       const percent = Math.max(0, Math.min(100, Number(progress.percent) || 0));
-      setStatus('downloading', `正在下載更新 ${Math.floor(percent)}%`, {
+      const complete = Number(progress.total) > 0 && Number(progress.transferred) >= Number(progress.total);
+      setStatus(complete ? 'verifying' : 'downloading', complete ? '下載完成，正在驗證檔案' : `正在下載更新 ${Math.floor(percent)}%`, {
         version: status.version,
         percent,
         transferred: progress.transferred,
-        total: progress.total
+        total: progress.total,
+        bytesPerSecond: progress.bytesPerSecond
       });
     });
     autoUpdater.on('update-available', async info => {
@@ -61,7 +63,7 @@ function createUpdateManager({ app, ipcMain, dialog, autoUpdater, getWindows, en
       })).response === 0;
       if (!accepted || downloading) return;
       downloading = true;
-      setStatus('downloading', `正在下載 v${info.version}`, { version: info.version, percent: 0 });
+      setStatus('downloading', `正在下載 v${info.version}`, { version: info.version });
       try {
         await autoUpdater.downloadUpdate();
       } catch (error) {
