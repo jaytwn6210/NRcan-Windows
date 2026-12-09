@@ -102,23 +102,21 @@
   }
   function updatePanel() {
     if (document.activeElement !== name) name.value = project.name;
-    const batteryReady = parseCalculatorBatteryVoltage(state.calculator.batteryVoltage) !== null;
-    reportBox.classList.toggle('is-locked', !batteryReady);
-    reportBox.setAttribute('aria-disabled', String(!batteryReady));
-    reportStatus.textContent = batteryReady ? '內建 TDS 範本' : '請先填入 Battery Voltage (V)';
-    report.disabled = !batteryReady || reportBusy;
-    historyControls.inert = !batteryReady;
-    if (!batteryReady) historyControls.open = false;
+    reportBox.classList.remove('is-locked');
+    reportBox.removeAttribute('aria-disabled');
+    reportStatus.textContent = '內建 TDS 範本';
+    report.disabled = reportBusy;
+    historyControls.inert = false;
     const page = current;
     const sourcePage = core.pages.includes(page);
-    const systems = sourcePage && page !== 'discharge' ? detectWTSystems(state[page].book, page === 'charge') : [];
+    const systems = sourcePage && page !== 'discharge' ? [...new Set([...detectWTSystems(state[page].book, page === 'charge'), ...(state[page].second?.book ? ['WT2'] : [])])] : [];
     const previous = selectedSystem;
     system.replaceChildren(new Option('選擇 WT', ''), ...systems.map(value => new Option(value, value)));
     selectedSystem = systems.includes(previous) ? previous : systems.length === 1 ? systems[0] : '';
     system.value = selectedSystem;
     system.hidden = !sourcePage || page === 'discharge';
     dischargeSource.hidden = page !== 'discharge';
-    capture.disabled = !sourcePage || !configurationComplete() || !(page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)).book : state[page].book);
+    capture.disabled = !sourcePage || !configurationComplete() || !(page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)).book : state[page].book || state[page].second?.book);
     capture.textContent = sourcePage ? `將 ${page === 'charge' ? '01' : page === 'discharge' ? '02' : '03'} 結果加入 Sample ${sample.value}` : '切換至 01–03 指派 Sample';
     useProject.disabled = !hasCaptured();
     summary.textContent = project.samples.map((slot, index) => `S${index + 1}：${slot.charge ? '01✓' : '01—'} ${slot.discharge ? '02✓' : '02—'} ${slot.standby ? '03✓' : '03—'}`).join('  ·  ');
@@ -154,6 +152,10 @@
     }
     const second = state.discharge.second;
     if (second) { second.book = null; second.file = null; second.sheet = 0; second.error = ''; }
+    for (const page of ['charge', 'standby']) {
+      const slot = state[page].second;
+      if (slot) { slot.book = null; slot.file = null; slot.sheet = 0; slot.error = ''; }
+    }
   }
   async function refreshProjectList() {
     if (!desktop) return;
@@ -242,13 +244,7 @@
       worksheet: wordCalculatorValues()
     };
   }
-  function validateReport() {
-    const absent = core.missing(project);
-    if (absent.length) { const error = Error(`報告待補資料：${absent.join('；')}`); error.incomplete = true; throw error; }
-    const options = reportOptions();
-    if (!options.verdict) throw Error('04／05 判定尚未完成，請檢查電池電壓與量測數值。');
-    return options;
-  }
+  function validateReport() { return reportOptions(); }
 
   sample.onchange = updatePanel;
   dischargeSource.onchange = updatePanel;
@@ -257,7 +253,7 @@
   capture.onclick = () => {
     try {
       const page = current, number = Number(sample.value), systemValue = page === 'discharge' ? '' : selectedSystem;
-      const source = page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)) : state[page];
+      const source = page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)) : window.wtFileSource?.(page, systemValue) || state[page];
       if (!core.pages.includes(page) || !source.book) throw Error('請先匯入此頁量測檔。');
       if (page !== 'discharge' && !systemValue) throw Error('請先選擇 WT1 或 WT2。');
       const fields = page === 'discharge' ? Object.fromEntries(Object.entries(extractExtraReport('discharge', { ...source, cutoffVoltage: state.discharge.cutoffVoltage })).map(([id, value]) => [id, value?.text || ''])) : Object.fromEntries(wordChargeValues(page, number, systemValue).map(item => [item.id, item.text]));
@@ -288,6 +284,22 @@
       scheduleSave();
       notify(`檔案 ${slot} 的 02 結果已自動加入 Sample ${slot}。`);
     } catch (error) { notify(`檔案 ${slot} 未加入專案：${error.message}`, true); }
+  });
+  window.addEventListener('nrcan:wt2-imported', event => {
+    const page = event.detail?.page;
+    if (!['charge', 'standby'].includes(page)) return;
+    try {
+      const source = state[page].second;
+      const fields = Object.fromEntries(wordChargeValues(page, 2, 'WT2').map(item => [item.id, item.text]));
+      const required = page === 'charge' ? ['e24', 'pm'] : ['power'];
+      if (required.some(id => !core.validNumber(fields[id]))) throw Error('必要數值尚未有效，原有 Sample 2 已保留。');
+      project = core.assign(project, page, 2, fields, {
+        name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: 'WT2'
+      }, testSettings);
+      syncCalculator();
+      scheduleSave();
+      notify(`${page === 'charge' ? '01' : '03'} WT2 已自動連動 Sample 2。`);
+    } catch (error) { notify(`WT2 未加入專案：${error.message}`, true); }
   });
   const projectImport = importFile;
   importFile = async function (file, target = current) {
@@ -381,7 +393,7 @@
     previewDialog.showModal();
   };
   report.onclick = async () => {
-    if (parseCalculatorBatteryVoltage(state.calculator.batteryVoltage) === null || reportBusy) return;
+    if (reportBusy) return;
     reportBusy = true;
     report.disabled = true;
     try {

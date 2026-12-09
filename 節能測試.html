@@ -236,6 +236,14 @@ nav a.active{background:#155b8b;color:#fff;font-weight:700;box-shadow:inset 4px 
 .input-voltage-options:has(input:checked){background:#fff;border-color:#9ebbd0}.sidebar-cutoff input:not(:placeholder-shown){background:#fff}.sidebar-cutoff:not(.sidebar-charge-setup):has(> .cutoff-input-wrap input:not(:placeholder-shown)){background:#fff}.sidebar-charge-setup:has(.cutoff-input-wrap:nth-of-type(1) input:not(:placeholder-shown)):has(.cutoff-input-wrap:nth-of-type(2) input:not(:placeholder-shown)){background:#fff}
 #word-writer,.project-preview{border:2px solid #367cae;box-shadow:0 24px 70px #0b263e70,0 0 0 5px #cee6f4}#word-writer::backdrop,.project-preview::backdrop{background:#0b263eb3;backdrop-filter:blur(3px)}
 #navigation[data-locked="true"] .test-nav-item[data-page="backend"]>a{background:#fff;border-color:#9fc7e4;color:#0f4f7a;cursor:pointer}#navigation[data-locked="true"] .test-nav-item[data-page="backend"]>a:hover{background:#eaf4fb;border-color:#247ab5}#navigation[data-locked="true"] .test-nav-item[data-page="backend"]>a.active{background:#155b8b;border-color:#155b8b;color:#fff}#navigation[data-locked="true"] .test-nav-item[data-page="backend"] .nav-import{background:#f7fbff;border-color:#b8ccd9}#navigation[data-locked="true"] .test-nav-item[data-page="backend"] .nav-index{background:#e4f0f8;color:#176394}#navigation[data-locked="true"] .test-nav-item[data-page="backend"]>a.active .nav-index{background:#fff;color:#155b8b}
+.wt-import-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:4px 4px 12px}.wt-import-row>.nav-import{min-width:0;margin:0;padding:7px 5px;transition:border-color .2s ease,box-shadow .2s ease}.wt-import-row>.nav-import:hover,.wt-import-row>.nav-import:focus-within{border-color:#2879b1;box-shadow:0 0 0 3px #2879b126,0 5px 16px #155b8b1a}.wt-import-row .nav-import-status{min-height:27px;font-size:10px;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wt-import-row .nav-import-actions{gap:3px;flex-wrap:nowrap}.wt-import-row .nav-import-actions .primary{min-width:0;flex:1;padding:6px 2px;font-size:9px;white-space:nowrap}.wt-import-row .nav-import-actions .secondary{min-width:20px;padding:6px 2px;font-size:0}.wt-import-row .nav-import-actions .secondary::after{content:'×';font-size:13px}.wt-import-row .nav-import-hint{font-size:8px;margin-top:5px}.wt-import-row .wt-second-sheet{font-size:9px}@media(max-width:800px){.wt-import-row{margin:5px 0 8px}}@media(prefers-color-scheme:dark){.wt-import-row>.nav-import:hover,.wt-import-row>.nav-import:focus-within{border-color:#64b6e4;box-shadow:0 0 0 3px #64b6e433,0 5px 16px #64b6e422}}
+:root{--box-hover-blue:#2879b1;--box-hover-blue-ring:#2879b126;--box-hover-blue-shadow:#155b8b1a;--box-hover-green:#258360;--box-hover-green-ring:#25836029;--box-hover-amber:#b86309;--box-hover-amber-ring:#b8630926}@media(prefers-color-scheme:dark){:root{--box-hover-blue:#64b6e4;--box-hover-blue-ring:#64b6e433;--box-hover-blue-shadow:#64b6e422;--box-hover-green:#60c599;--box-hover-green-ring:#60c59933;--box-hover-amber:#edaa57;--box-hover-amber-ring:#edaa5733}}
+:is(.test-nav-item>a:not([aria-disabled="true"]),.nav-import:has(.primary:not(:disabled)),.sidebar-cutoff:not(:has(input:disabled)),.input-voltage-options label,.word-systems label,.word-samples label,.dropzone){transition:border-color .2s ease,box-shadow .2s ease}
+.test-nav-item>a:not([aria-disabled="true"]):hover{border-color:var(--box-hover-blue);box-shadow:0 2px 5px #1642640b,0 0 0 3px var(--box-hover-blue-ring),0 5px 16px var(--box-hover-blue-shadow)}.test-nav-item>a.active:hover{box-shadow:inset 4px 0 0 #65c9ff,0 3px 9px #155b8b26,0 0 0 3px var(--box-hover-blue-ring)}
+.nav-import:has(.primary:not(:disabled)):hover,.nav-import:focus-within,.dropzone:hover,.dropzone:focus-within{border-color:var(--box-hover-blue);box-shadow:0 0 0 3px var(--box-hover-blue-ring),0 5px 16px var(--box-hover-blue-shadow)}.nav-import.success:hover,.nav-import.success:focus-within,.dropzone.success:hover,.dropzone.success:focus-within{border-color:var(--box-hover-green);box-shadow:0 0 0 3px var(--box-hover-green-ring),0 5px 16px #2583601a}
+.sidebar-cutoff:not(:has(input:disabled)):hover,.sidebar-cutoff:focus-within{border-color:var(--box-hover-amber);box-shadow:0 0 0 3px var(--box-hover-amber-ring),0 5px 16px #b863091a}
+.input-voltage-options label:hover,.input-voltage-options label:focus-within,.word-systems label:hover,.word-systems label:focus-within{border-color:var(--box-hover-amber);box-shadow:0 0 0 3px var(--box-hover-amber-ring),0 4px 12px #b863091a}.input-voltage-options label:has(input:checked):hover,.word-systems label:has(input:checked):hover,.word-samples label:hover,.word-samples label:focus-within{border-color:var(--box-hover-blue);box-shadow:0 0 0 3px var(--box-hover-blue-ring),0 4px 12px var(--box-hover-blue-shadow)}
+.nav-import-actions button:not(:disabled),.backend-report-box>.primary:not(:disabled),.word-write-actions button:not(:disabled){transition:border-color .2s ease,box-shadow .2s ease}.nav-import-actions button:not(:disabled):hover,.backend-report-box>.primary:not(:disabled):hover,.word-write-actions button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #ffffff80,0 0 0 3px var(--box-hover-blue-ring),0 4px 12px var(--box-hover-blue-shadow)}
 </style></head>
 <body><aside><a class="brand" href="#charge"><span class="brand-icon">ϟ</span><span class="brand-title">NRcan CEC, DOE 節能測試<small>ENERGY TEST WORKSPACE</small></span></a><fieldset class="input-voltage-options customer-options"><legend>客戶 <span class="voltage-selection-prompt">請選擇</span></legend><label><input type="radio" name="customer-option" value="asus">華碩</label><label><input type="radio" name="customer-option" value="other">其它客戶</label></fieldset><fieldset class="input-voltage-options"><legend>輸入電壓 <span class="voltage-selection-prompt">請選擇</span></legend><label><input type="radio" name="input-voltage" value="115">115 Vac</label><label><input type="radio" name="input-voltage" value="5">5 Vdc</label></fieldset><div class="nav-label">請選擇測試頁面<small id="navigation-help">請先選擇客戶與輸入電壓</small></div><nav id="navigation" aria-label="測試頁面"></nav><div class="aside-note"><span class="privacy-dot"></span>本機資料處理<p>Excel、CSV 與 Word 檔案僅在此瀏覽器讀取。</p></div></aside>
 <main><header><div>測試工作區 <span>/</span> <strong id="breadcrumb"></strong></div><div class="header-actions"><span class="workspace-tag">Excel / CSV 資料匯入</span></div></header><section class="content"><div class="company-letterhead" aria-label="公司抬頭"><img src="data:image/png;base64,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" alt="博翰國際股份有限公司 PerfectLink International Corp."></div><div class="eyebrow">TEST DATA / <span id="page-number">01</span></div><div class="heading"><div><h1 id="title"></h1><p>匯入測試紀錄，開始整理您的量測資料。</p></div><div class="page-action-stack"><div class="word-report-action"><button id="export-button" class="primary" type="button" disabled>寫入 Word 報告</button></div><div id="status" class="status" role="status" aria-live="polite">尚未匯入</div></div></div>
@@ -31412,18 +31420,18 @@ function inspectSharedWordTargets(bytes){return Object.fromEntries(wordWritePage
 function assignSharedWordTarget(handle,name,bytes,targets,resetSelections=true){for(const pageId of wordWritePageIds){const state=wordWriteStates[pageId];state.handle=handle;state.name=name;state.bytes=bytes;state.target=targets[pageId];state.completed=false;state.preview=null;if(resetSelections){state.sample=null;state.chargeSystem=null;state.chargeBook=null;state.dischargeSource=null}}}
 function clearSharedWordTargetState(){for(const state of Object.values(wordWriteStates)){state.handle=null;state.name='';state.bytes=null;state.target=null;state.sample=null;state.chargeSystem=null;state.chargeBook=null;state.dischargeSource=null;state.completed=false;state.preview=null}}
 function resetSharedWordTarget(){if(Object.values(wordWriteStates).some(state=>state.busy))return;clearSharedWordTargetState();refreshWordWriter();wordWriterMessage('已重置共用 Word 目標檔案。僅清除程式內的選擇紀錄，原始 Word 檔案未修改。')}
-function syncWordChargeSystem(w){if(!['charge','standby'].includes(w.pageId))return[];const book=state[w.pageId].book,systems=detectWTSystems(book,w.pageId==='charge');if(w.chargeBook!==book){w.chargeBook=book;w.chargeSystem=systems.length===1?systems[0]:null}else if(!systems.includes(w.chargeSystem))w.chargeSystem=systems.length===1?systems[0]:null;return systems}
+function syncWordChargeSystem(w){if(!['charge','standby'].includes(w.pageId))return[];const book=state[w.pageId].book,secondBook=state[w.pageId].second?.book,systems=[...new Set([...detectWTSystems(book,w.pageId==='charge'),...(secondBook?['WT2']:[])])];if(w.chargeBook!==book||w.chargeSecondBook!==secondBook){w.chargeBook=book;w.chargeSecondBook=secondBook;w.chargeSystem=systems.length===1?systems[0]:null}else if(!systems.includes(w.chargeSystem))w.chargeSystem=systems.length===1?systems[0]:null;return systems}
 function refreshWordWriter(){
- const w=wordWriteState,calculator=w.pageId==='calculator',sourcePage=['charge','standby'].includes(w.pageId),discharge=w.pageId==='discharge',systems=syncWordChargeSystem(w),dischargeFile=discharge&&window.dischargeFileSource?.(w.dischargeSource),sourceReady=discharge?!!([1,2].includes(w.dischargeSource)&&dischargeFile?.book):!sourcePage||systems.includes(w.chargeSystem),sampleReady=calculator||[1,2,3].includes(w.sample),ready=!!w.target&&sampleReady&&sourceReady&&!!(discharge?dischargeFile?.book:state[w.pageId].book)&&configurationComplete();
+ const w=wordWriteState,calculator=w.pageId==='calculator',sourcePage=['charge','standby'].includes(w.pageId),discharge=w.pageId==='discharge',systems=syncWordChargeSystem(w),dischargeFile=discharge&&window.dischargeFileSource?.(w.dischargeSource),wtFile=sourcePage&&window.wtFileSource?.(w.pageId,w.chargeSystem),sourceReady=discharge?!!([1,2].includes(w.dischargeSource)&&dischargeFile?.book):!sourcePage||systems.includes(w.chargeSystem),sampleReady=calculator||[1,2,3].includes(w.sample),ready=!!w.target&&sampleReady&&sourceReady&&!!(discharge?dischargeFile?.book:sourcePage?wtFile?.book:state[w.pageId].book)&&configurationComplete();
  $('word-writer').dataset.page=w.pageId;
  $('word-writer-description').textContent=calculator?'將 05 Battery Charger Calculator 標註的 47 個值寫入 Word 最後一頁 WORKSHEET 的相對應欄位。':discharge?'先選檔案 1 或檔案 2，再選 Sample 1、2 或 3；預覽確認後，將該組放電能量、日期、時間、電流及 Note 寫入 Word。':w.pageId==='standby'?'依序選擇 WT1／WT2 資料來源及 Sample，將附件表格對應的 11 個待機結果寫入選定 Sample，並更新下方共用 Note。':'先搜尋 CHARGE MODE AND BATTERY MAINTENANCE MODE (CONT’D) 章節，再依序選擇 WT1／WT2 資料來源及 Sample，寫入該系統的 21 個 Result 值。';
  $('word-target-section').textContent=calculator?'WORKSHEET（文件最後一頁）':w.pageId==='discharge'?"BATTERY DISCHARGE ENERGY TEST (CONT'D)":w.pageId==='standby'?'STANDBY (NO BATTERY) MODE ENERGY CONSUMPTION':"CHARGE MODE AND BATTERY MAINTENANCE MODE (CONT'D)";
  const fileName=$('word-file-name');fileName.textContent=w.name?'已選定：'+w.name:'尚未選擇共用 Word 目標檔案';fileName.classList.toggle('selected',!!w.name);$('word-choose-file').disabled=w.busy;$('word-reset-file').disabled=w.busy||!w.name;$('word-write-close').disabled=w.busy;
- const sourceBox=$('word-charge-systems'),sourceDisabled=w.busy||!w.target||!state[w.pageId].book||!configurationComplete();sourceBox.hidden=!sourcePage;sourceBox.disabled=sourceDisabled;
+ const sourceBox=$('word-charge-systems'),sourceDisabled=w.busy||!w.target||!(state[w.pageId].book||state[w.pageId].second?.book)||!configurationComplete();sourceBox.hidden=!sourcePage;sourceBox.disabled=sourceDisabled;
  for(const input of document.querySelectorAll('input[name="word-charge-system"]')){input.disabled=sourceDisabled||!systems.includes(input.value);input.checked=input.value===w.chargeSystem}
  const dischargeBox=$('word-discharge-sources');dischargeBox.hidden=!discharge;dischargeBox.disabled=w.busy||!w.target||!configurationComplete();
  for(const input of document.querySelectorAll('input[name="word-discharge-source"]')){input.disabled=dischargeBox.disabled||!window.dischargeFileSource?.(Number(input.value))?.book;input.checked=Number(input.value)===w.dischargeSource}
- const sampleBox=document.querySelector('.word-samples'),samplesDisabled=w.busy||!w.target||!(discharge?dischargeFile?.book:state[w.pageId].book)||!configurationComplete()||!sourceReady;sampleBox.hidden=calculator;sampleBox.disabled=samplesDisabled;
+ const sampleBox=document.querySelector('.word-samples'),samplesDisabled=w.busy||!w.target||!(discharge?dischargeFile?.book:sourcePage?wtFile?.book:state[w.pageId].book)||!configurationComplete()||!sourceReady;sampleBox.hidden=calculator;sampleBox.disabled=samplesDisabled;
  for(const input of document.querySelectorAll('input[name="word-sample"]')){input.disabled=samplesDisabled;input.checked=Number(input.value)===w.sample}
  const submit=$('word-write-submit');submit.disabled=!ready||w.busy;submit.classList.toggle('write-complete',w.completed&&!w.busy);submit.textContent=w.busy?'正在寫入…':w.completed?'完成寫入':calculator?'寫入 WORKSHEET':w.sample?(discharge&&sourceReady?'寫入檔案 '+w.dischargeSource+' 至 Sample '+w.sample:sourcePage&&w.chargeSystem?'寫入 '+w.chargeSystem+' 至 Sample '+w.sample:'寫入 Sample '+w.sample):'寫入選定 Sample';
  const preview=$('word-write-preview');preview.replaceChildren();$('word-write-preview-wrap').hidden=!ready;
@@ -31435,7 +31443,7 @@ function refreshWordWriter(){
  $('word-replace-notice').hidden=calculator?!occupied:sourcePage&&!occupied;$('word-replace-notice').textContent=calculator?'本次將更新 WORKSHEET 的 47 個資料欄位；原文件其他內容與格式維持不變。':discharge?'檔案 '+w.dischargeSource+' 將更新 Sample '+w.sample+' 的 4 個結果及 Note；重寫同一 Sample 會更新原行。':w.chargeSystem+' 將寫入 Sample '+w.sample+'；'+(occupied?'此欄已有內容，按下寫入將更新 '+(w.pageId==='standby'?11:21)+' 個結果。':'此欄目前為空白。');
  w.preview=JSON.stringify(values);
 }
-function openWordWriter(){if(!wordWritePageIds.includes(current)||!configurationComplete()||!(current==='discharge'?(state.discharge.book||window.dischargeFileSource?.(2)?.book):state[current].book)||(current==='discharge'&&parseDischargeCutoff(state.discharge.cutoffVoltage)===null))return;wordWriteState=wordWriteStates[current];wordWriteState.completed=false;refreshWordWriter();wordWriterMessage(wordWriteState.target?(current==='calculator'?'共用 Word 目標檔案已就緒。請確認最後一頁 WORKSHEET 的 47 個欄位對照。':current==='discharge'?'共用 Word 目標檔案已就緒。請選擇檔案 1／2 與 Sample 1／2／3。':['charge','standby'].includes(current)?'共用 Word 目標檔案已就緒。請選擇匯入資料來源，再選擇 Sample。':'共用 Word 目標檔案已就緒。請確認 Sample 與下方欄位對照；未取得的數值會依畫面寫入 —。'):'先選擇共用 Word 目標檔案；完成後 01～04 的 Word 寫入流程會自動共用。');$('word-writer').showModal()}
+function openWordWriter(){if(!wordWritePageIds.includes(current)||!configurationComplete()||!(current==='discharge'?(state.discharge.book||window.dischargeFileSource?.(2)?.book):state[current].book||state[current].second?.book)||(current==='discharge'&&parseDischargeCutoff(state.discharge.cutoffVoltage)===null))return;wordWriteState=wordWriteStates[current];wordWriteState.completed=false;refreshWordWriter();wordWriterMessage(wordWriteState.target?(current==='calculator'?'共用 Word 目標檔案已就緒。請確認最後一頁 WORKSHEET 的 47 個欄位對照。':current==='discharge'?'共用 Word 目標檔案已就緒。請選擇檔案 1／2 與 Sample 1／2／3。':['charge','standby'].includes(current)?'共用 Word 目標檔案已就緒。請選擇匯入資料來源，再選擇 Sample。':'共用 Word 目標檔案已就緒。請確認 Sample 與下方欄位對照；未取得的數值會依畫面寫入 —。'):'先選擇共用 Word 目標檔案；完成後 01～04 的 Word 寫入流程會自動共用。');$('word-writer').showModal()}
 function wordTopLevelContext(){try{return typeof window==='undefined'||window.self===window.top}catch(_){return false}}
 function wordDirectWriteSupported(handle){return!!handle&&typeof handle.createWritable==='function'&&wordTopLevelContext()}
 function chooseWordFileInput(){return new Promise((resolve,reject)=>{const input=document.createElement('input');input.type='file';input.accept='.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document';input.hidden=true;input.onchange=()=>{const file=input.files&&input.files[0];input.remove();file?resolve(file):reject(Object.assign(Error('未選擇 Word 檔案。'),{name:'AbortError'}))};input.oncancel=()=>{input.remove();reject(Object.assign(Error('已取消選擇。'),{name:'AbortError'}))};document.body.append(input);input.click()})}
@@ -31450,14 +31458,14 @@ async function chooseWordTarget(){
  }catch(e){if(e.name!=='AbortError')wordWriterMessage(e.message||'無法開啟 Word 檔案。',true)}finally{w.busy=false;refreshWordWriter()}
 }
 async function writeChargeToWord(){
- const w=wordWriteState,calculator=w.pageId==='calculator',sourcePage=['charge','standby'].includes(w.pageId),discharge=w.pageId==='discharge',selectedDischarge=discharge&&window.dischargeFileSource?.(w.dischargeSource);if(w.busy||!w.bytes||!w.target||(!calculator&&![1,2,3].includes(w.sample))||!configurationComplete()||!(discharge?([1,2].includes(w.dischargeSource)&&selectedDischarge?.book):state[w.pageId].book)||(sourcePage&&!detectWTSystems(state[w.pageId].book,w.pageId==='charge').includes(w.chargeSystem))||(discharge&&parseDischargeCutoff(state.discharge.cutoffVoltage)===null))return;
+ const w=wordWriteState,calculator=w.pageId==='calculator',sourcePage=['charge','standby'].includes(w.pageId),discharge=w.pageId==='discharge',selectedDischarge=discharge&&window.dischargeFileSource?.(w.dischargeSource),selectedWT=sourcePage&&window.wtFileSource?.(w.pageId,w.chargeSystem);if(w.busy||!w.bytes||!w.target||(!calculator&&![1,2,3].includes(w.sample))||!configurationComplete()||!(discharge?([1,2].includes(w.dischargeSource)&&selectedDischarge?.book):sourcePage?selectedWT?.book:state[w.pageId].book)||(sourcePage&&!syncWordChargeSystem(w).includes(w.chargeSystem))||(discharge&&parseDischargeCutoff(state.discharge.cutoffVoltage)===null))return;
  const values=wordChargeValues();if(JSON.stringify(values)!==w.preview){refreshWordWriter();wordWriterMessage('測試結果已更新，請確認最新對照內容後再按寫入。');return}
  const sample=w.sample,chargeSystem=sourcePage?w.chargeSystem:null;let writer;
  try{
   w.completed=false;w.busy=true;refreshWordWriter();const directWrite=wordDirectWriteSupported(w.handle);let fresh=w.bytes;
   if(directWrite){if(w.handle.requestPermission&&await w.handle.requestPermission({mode:'readwrite'})!=='granted')throw Error('未取得此 Word 檔案的寫入權限。');const file=await w.handle.getFile();fresh=new Uint8Array(await file.arrayBuffer());if(fresh.length!==w.bytes.length||fresh.some((b,i)=>b!==w.bytes[i])){assignSharedWordTarget(w.handle,w.name,fresh,inspectSharedWordTargets(fresh),false);throw Error('Word 檔案已被更新，已重新讀取共用目標。請確認最新內容後再按寫入。')}}
   const result=patchChargeWord(fresh,sample,values,w.pageId);let outputName=w.name;if(directWrite){writer=await w.handle.createWritable();await writer.write(result);await writer.close();writer=null}else outputName=downloadUpdatedWord(result,w.name);
-  assignSharedWordTarget(directWrite?w.handle:null,outputName,result,inspectSharedWordTargets(result),false);w.completed=true;const delivery=directWrite?'已直接更新原檔。':'瀏覽器限制直接寫入，已下載更新檔「'+outputName+'」。';if(calculator)wordWriterMessage('已將 05 的 47 個資料欄位寫入最後一頁的 WORKSHEET。'+delivery);else if(sourcePage){const systems=detectWTSystems(state[w.pageId].book,w.pageId==='charge');w.sample=null;if(systems.length>1)w.chargeSystem=null;wordWriterMessage('已將 '+chargeSystem+' 的 '+(w.pageId==='standby'?'11 個待機結果與共用 Note':'21 個測試結果')+'寫入 Sample '+sample+'。'+delivery+(systems.length>1?' 請重新選擇 WT1 或 WT2 資料來源。':' 資料來源已自動選定，請選擇下一個 Sample。'))}else{w.sample=null;wordWriterMessage('已將檔案 '+w.dischargeSource+' 的 4 個放電結果與共用 Note 寫入 Sample '+sample+'。'+delivery+' 請選擇下一個 Sample。')}
+  assignSharedWordTarget(directWrite?w.handle:null,outputName,result,inspectSharedWordTargets(result),false);w.completed=true;const delivery=directWrite?'已直接更新原檔。':'瀏覽器限制直接寫入，已下載更新檔「'+outputName+'」。';if(calculator)wordWriterMessage('已將 05 的 47 個資料欄位寫入最後一頁的 WORKSHEET。'+delivery);else if(sourcePage){const systems=syncWordChargeSystem(w);w.sample=null;if(systems.length>1)w.chargeSystem=null;wordWriterMessage('已將 '+chargeSystem+' 的 '+(w.pageId==='standby'?'11 個待機結果與共用 Note':'21 個測試結果')+'寫入 Sample '+sample+'。'+delivery+(systems.length>1?' 請重新選擇 WT1 或 WT2 資料來源。':' 資料來源已自動選定，請選擇下一個 Sample。'))}else{w.sample=null;wordWriterMessage('已將檔案 '+w.dischargeSource+' 的 4 個放電結果與共用 Note 寫入 Sample '+sample+'。'+delivery+' 請選擇下一個 Sample。')}
  }catch(e){if(writer)try{await writer.abort()}catch(_){}wordWriterMessage(e.name==='NotAllowedError'?'瀏覽器未允許寫入此檔案，請重新選擇 Word 並允許編輯。':e.name==='NoModificationAllowedError'?'Word 檔案目前無法寫入，請先關閉開啟中的 Word 報告後重試。':e.message||'寫入失敗，請重試。',true)}finally{w.busy=false;refreshWordWriter()}
 }
 function initializeWordWriter(){
@@ -32088,23 +32096,21 @@ render();
   }
   function updatePanel() {
     if (document.activeElement !== name) name.value = project.name;
-    const batteryReady = parseCalculatorBatteryVoltage(state.calculator.batteryVoltage) !== null;
-    reportBox.classList.toggle('is-locked', !batteryReady);
-    reportBox.setAttribute('aria-disabled', String(!batteryReady));
-    reportStatus.textContent = batteryReady ? '內建 TDS 範本' : '請先填入 Battery Voltage (V)';
-    report.disabled = !batteryReady || reportBusy;
-    historyControls.inert = !batteryReady;
-    if (!batteryReady) historyControls.open = false;
+    reportBox.classList.remove('is-locked');
+    reportBox.removeAttribute('aria-disabled');
+    reportStatus.textContent = '內建 TDS 範本';
+    report.disabled = reportBusy;
+    historyControls.inert = false;
     const page = current;
     const sourcePage = core.pages.includes(page);
-    const systems = sourcePage && page !== 'discharge' ? detectWTSystems(state[page].book, page === 'charge') : [];
+    const systems = sourcePage && page !== 'discharge' ? [...new Set([...detectWTSystems(state[page].book, page === 'charge'), ...(state[page].second?.book ? ['WT2'] : [])])] : [];
     const previous = selectedSystem;
     system.replaceChildren(new Option('選擇 WT', ''), ...systems.map(value => new Option(value, value)));
     selectedSystem = systems.includes(previous) ? previous : systems.length === 1 ? systems[0] : '';
     system.value = selectedSystem;
     system.hidden = !sourcePage || page === 'discharge';
     dischargeSource.hidden = page !== 'discharge';
-    capture.disabled = !sourcePage || !configurationComplete() || !(page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)).book : state[page].book);
+    capture.disabled = !sourcePage || !configurationComplete() || !(page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)).book : state[page].book || state[page].second?.book);
     capture.textContent = sourcePage ? `將 ${page === 'charge' ? '01' : page === 'discharge' ? '02' : '03'} 結果加入 Sample ${sample.value}` : '切換至 01–03 指派 Sample';
     useProject.disabled = !hasCaptured();
     summary.textContent = project.samples.map((slot, index) => `S${index + 1}：${slot.charge ? '01✓' : '01—'} ${slot.discharge ? '02✓' : '02—'} ${slot.standby ? '03✓' : '03—'}`).join('  ·  ');
@@ -32140,6 +32146,10 @@ render();
     }
     const second = state.discharge.second;
     if (second) { second.book = null; second.file = null; second.sheet = 0; second.error = ''; }
+    for (const page of ['charge', 'standby']) {
+      const slot = state[page].second;
+      if (slot) { slot.book = null; slot.file = null; slot.sheet = 0; slot.error = ''; }
+    }
   }
   async function refreshProjectList() {
     if (!desktop) return;
@@ -32228,13 +32238,7 @@ render();
       worksheet: wordCalculatorValues()
     };
   }
-  function validateReport() {
-    const absent = core.missing(project);
-    if (absent.length) { const error = Error(`報告待補資料：${absent.join('；')}`); error.incomplete = true; throw error; }
-    const options = reportOptions();
-    if (!options.verdict) throw Error('04／05 判定尚未完成，請檢查電池電壓與量測數值。');
-    return options;
-  }
+  function validateReport() { return reportOptions(); }
 
   sample.onchange = updatePanel;
   dischargeSource.onchange = updatePanel;
@@ -32243,7 +32247,7 @@ render();
   capture.onclick = () => {
     try {
       const page = current, number = Number(sample.value), systemValue = page === 'discharge' ? '' : selectedSystem;
-      const source = page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)) : state[page];
+      const source = page === 'discharge' ? window.dischargeFileSource(Number(dischargeSource.value)) : window.wtFileSource?.(page, systemValue) || state[page];
       if (!core.pages.includes(page) || !source.book) throw Error('請先匯入此頁量測檔。');
       if (page !== 'discharge' && !systemValue) throw Error('請先選擇 WT1 或 WT2。');
       const fields = page === 'discharge' ? Object.fromEntries(Object.entries(extractExtraReport('discharge', { ...source, cutoffVoltage: state.discharge.cutoffVoltage })).map(([id, value]) => [id, value?.text || ''])) : Object.fromEntries(wordChargeValues(page, number, systemValue).map(item => [item.id, item.text]));
@@ -32274,6 +32278,22 @@ render();
       scheduleSave();
       notify(`檔案 ${slot} 的 02 結果已自動加入 Sample ${slot}。`);
     } catch (error) { notify(`檔案 ${slot} 未加入專案：${error.message}`, true); }
+  });
+  window.addEventListener('nrcan:wt2-imported', event => {
+    const page = event.detail?.page;
+    if (!['charge', 'standby'].includes(page)) return;
+    try {
+      const source = state[page].second;
+      const fields = Object.fromEntries(wordChargeValues(page, 2, 'WT2').map(item => [item.id, item.text]));
+      const required = page === 'charge' ? ['e24', 'pm'] : ['power'];
+      if (required.some(id => !core.validNumber(fields[id]))) throw Error('必要數值尚未有效，原有 Sample 2 已保留。');
+      project = core.assign(project, page, 2, fields, {
+        name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: 'WT2'
+      }, testSettings);
+      syncCalculator();
+      scheduleSave();
+      notify(`${page === 'charge' ? '01' : '03'} WT2 已自動連動 Sample 2。`);
+    } catch (error) { notify(`WT2 未加入專案：${error.message}`, true); }
   });
   const projectImport = importFile;
   importFile = async function (file, target = current) {
@@ -32367,7 +32387,7 @@ render();
     previewDialog.showModal();
   };
   report.onclick = async () => {
-    if (parseCalculatorBatteryVoltage(state.calculator.batteryVoltage) === null || reportBusy) return;
+    if (reportBusy) return;
     reportBusy = true;
     report.disabled = true;
     try {
@@ -32432,5 +32452,195 @@ render();
     notify(list.length ? `已恢復「${project.name}」。` : '新專案將自動保存。');
   }).catch(error => notify(`無法讀取專案：${error.message}`, true));
   else notify('');
+})();
+</script><script>(function () {
+  'use strict';
+  const pages = { charge: '01 充電24小時', standby: '03 待機10分鐘' };
+  for (const page of Object.keys(pages)) state[page].second = { book: null, file: null, sheet: 0, error: '', busy: false };
+  const source = (page, system) => system === 'WT2' && state[page].second?.book ? state[page].second : state[page];
+  window.wtFileSource = source;
+  const singleSystem = (book, page) => {
+    const systems = detectWTSystems(book, page === 'charge');
+    if (systems.length !== 1) throw Error(systems.length ? '檔案 2 只能包含一套 WT 資料。' : '檔案 2 找不到 WT1 或 WT2 量測欄位。');
+    return systems[0];
+  };
+
+  const previousChargeReport = getChargeReport;
+  getChargeReport = function (s, system = null) {
+    if (s !== state.charge || system !== 'WT2' || !s.second?.book) return previousChargeReport(s, system);
+    const second = s.second;
+    const actualSystem = singleSystem(second.book, 'charge');
+    second.manualDischargeStart = s.manualDischargeStart;
+    second.manualDischargeEnd = s.manualDischargeEnd;
+    const report = previousChargeReport(second, actualSystem);
+    report.system = 'WT2';
+    return report;
+  };
+
+  const previousExtraReport = extractExtraReport;
+  extractExtraReport = function (page, s) {
+    const report = previousExtraReport(page, s);
+    if (page !== 'standby' || s !== state.standby || !s.second?.book) return report;
+    const second = s.second;
+    const secondary = previousExtraReport(page, {
+      ...second,
+      instrumentVoltageRange: second.instrumentVoltageRange || s.instrumentVoltageRange,
+      instrumentCurrentRange: second.instrumentCurrentRange || s.instrumentCurrentRange
+    });
+    report.wt2 = secondary;
+    return report;
+  };
+
+  const previousChargeRender = renderChargeResults;
+  renderChargeResults = function () {
+    previousChargeRender();
+    const second = state.charge.second;
+    if (current !== 'charge' || !second.book) return;
+    const host = document.querySelector('#charge-results');
+    const note = host?.querySelector('.charge-import-rule');
+    if (note) note.textContent = 'WT1 與 WT2 分別取自左側對應檔案；WT2 來源：' + second.file.name + '。';
+    const values = getChargeReport(state.charge, 'WT2');
+    for (const cell of host.querySelectorAll('[data-wt-system="WT2"]')) {
+      const ref = values[cell.dataset.chargeField]?.ref;
+      if (ref) cell.title = second.book.SheetNames[second.sheet] + '!' + ref;
+    }
+  };
+  const previousExtraRender = renderExtraResults;
+  renderExtraResults = function () {
+    previousExtraRender();
+    const second = state.standby.second;
+    if (current !== 'standby' || !second.book) return;
+    const host = document.querySelector('#standby-results');
+    const note = host?.querySelector('.result-intro p');
+    if (note) note.textContent = 'WT1 與 WT2 分別取自左側對應檔案；WT2 來源：' + second.file.name + '。';
+    const values = extractExtraReport('standby', state.standby).wt2;
+    for (const cell of host.querySelectorAll('[data-result-system="WT2"]')) {
+      const ref = values[cell.dataset.resultField]?.ref;
+      if (ref) cell.title = second.book.SheetNames[second.sheet] + '!' + ref;
+    }
+  };
+
+  async function importSecond(page, file) {
+    const slot = state[page].second;
+    if (!canImportPage(page) || slot.busy || !file) return;
+    if (!/\.(xlsx|xls|csv)$/i.test(file.name) || file.size > 20 * 1024 * 1024) {
+      slot.error = '請選擇 20 MB 以下的 Excel／CSV 檔案。'; render(); return;
+    }
+    slot.busy = true; slot.error = ''; render();
+    try {
+      const book = readImportedWorkbook(new Uint8Array(await file.arrayBuffer()), file.name);
+      if (!book.SheetNames.length) throw Error('檔案沒有工作表。');
+      const actualSystem = page === 'standby' ? 'WT1' : singleSystem(book, page);
+      if (page === 'standby' && !detectWTSystems(book, false).includes('WT1')) {
+        throw Error('檔案找不到 WT1 量測欄位。');
+      }
+      const ranges = extractImportedInstrumentRanges(book);
+      const candidate = {
+        book, file: { name: file.name, size: file.size }, sheet: 0,
+        instrumentVoltageRange: ranges.voltage.valid ? ranges.voltage.text : state[page].instrumentVoltageRange,
+        instrumentCurrentRange: ranges.current.valid ? ranges.current.text : state[page].instrumentCurrentRange
+      };
+      const validSheet = book.SheetNames.findIndex(name => Object.values(book.Sheets[name] || {}).some(cell =>
+        typeof cell?.v === 'string' && new RegExp('^' + actualSystem + ':(?:P-[12]|MATH)$', 'i').test(cell.v.trim())));
+      if (validSheet < 0) throw Error('找不到 WT1 或 WT2 功率量測欄位。');
+      Object.assign(slot, candidate, { sheet: validSheet, error: '' });
+      window.dispatchEvent(new CustomEvent('nrcan:wt2-imported', { detail: { page } }));
+    } catch (error) {
+      slot.error = 'WT2 匯入失敗：' + error.message;
+    } finally {
+      slot.busy = false;
+      render();
+    }
+  }
+  window.importWT2File = importSecond;
+
+  const previousNavigation = renderNavigation;
+  renderNavigation = function () {
+    previousNavigation();
+    for (const [page, name] of Object.entries(pages)) {
+      const item = document.querySelector('.test-nav-item[data-page="' + page + '"]');
+      const first = item?.querySelector('.nav-import');
+      if (!first) continue;
+      const slot = state[page].second;
+      first.setAttribute('aria-label', name + ' WT1 檔案匯入');
+      const firstButton = first.querySelector('.nav-import-actions .primary');
+      if (firstButton) firstButton.textContent = state[page].book ? '重匯 WT1' : '選擇 WT1';
+      const box = document.createElement('section');
+      box.className = 'nav-import wt-second-import' + (slot.book ? ' success' : '');
+      box.hidden = first.hidden;
+      box.setAttribute('aria-label', name + ' WT2 檔案匯入');
+      const status = document.createElement('div');
+      status.className = 'nav-import-status';
+      status.textContent = slot.busy ? 'WT2 正在讀取…' : slot.book ? '✓ WT2：' + slot.file.name : 'WT2：尚未匯入';
+      status.title = slot.file?.name || '';
+      const actions = document.createElement('div');
+      actions.className = 'nav-import-actions';
+      const pick = document.createElement('button');
+      pick.type = 'button'; pick.className = 'primary';
+      pick.textContent = slot.book ? '重匯 WT2' : '選擇 WT2';
+      pick.disabled = !canImportPage(page) || slot.busy;
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'secondary';
+      remove.textContent = '移除 WT2'; remove.disabled = !slot.book || slot.busy;
+      remove.onclick = () => { slot.book = slot.file = null; slot.sheet = 0; slot.error = ''; render(); };
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = '.xlsx,.xls,.csv'; input.hidden = true;
+      pick.onclick = () => input.click();
+      input.onchange = () => { const file = input.files?.[0]; input.value = ''; if (file) void importSecond(page, file); };
+      actions.append(pick, remove, input);
+      box.append(status, actions);
+      if (slot.book?.SheetNames.length > 1) {
+        const label = document.createElement('label');
+        label.className = 'wt-second-sheet';
+        label.textContent = 'WT2 工作表 ';
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', name + ' WT2 工作表');
+        slot.book.SheetNames.forEach((sheetName, index) => select.add(new Option(sheetName, String(index))));
+        select.value = String(slot.sheet);
+        select.onchange = () => { slot.sheet = Number(select.value); render(); };
+        label.append(select); box.append(label);
+      }
+      const hint = document.createElement('div');
+      hint.className = 'nav-import-hint';
+      hint.textContent = '.xlsx / .xls / .csv · 上限 20 MB';
+      box.append(hint);
+      if (slot.error) {
+        const error = document.createElement('div');
+        error.className = 'nav-import-error';
+        error.setAttribute('role', 'status');
+        error.textContent = slot.error;
+        box.append(error);
+      }
+      box.addEventListener('dragover', event => event.preventDefault());
+      box.addEventListener('drop', event => {
+        event.preventDefault(); event.stopPropagation();
+        if (!canImportPage(page) || slot.busy) return;
+        if (event.dataTransfer.files.length !== 1) { slot.error = '每次請匯入一個檔案。'; render(); return; }
+        void importSecond(page, event.dataTransfer.files[0]);
+      });
+      const row = document.createElement('div');
+      row.className = 'wt-import-row';
+      first.before(row);
+      row.append(first, box);
+    }
+  };
+  function refreshSecondGate(page) {
+    const box = document.querySelector('.test-nav-item[data-page="' + page + '"] .wt-second-import');
+    if (!box) return;
+    const allowed = canImportPage(page) && !state[page].second.busy;
+    box.querySelector('.nav-import-actions .primary').disabled = !allowed;
+    box.querySelector('input[type="file"]').disabled = !allowed;
+  }
+  const previousChargeGate = refreshSidebarChargeGate;
+  refreshSidebarChargeGate = function () { previousChargeGate(); refreshSecondGate('charge'); };
+  const previousStandbyGate = refreshSidebarStandbyGate;
+  refreshSidebarStandbyGate = function () { previousStandbyGate(); refreshSecondGate('standby'); };
+  const previousRemove = removeImportedFile;
+  removeImportedFile = function (page = current) {
+    const slot = state[page]?.second;
+    previousRemove(page);
+    if (slot) { state[page].second = slot; render(); }
+  };
+  render();
 })();
 </script></body></html>
