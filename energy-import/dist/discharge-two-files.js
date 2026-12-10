@@ -40,7 +40,12 @@
     remove.className = 'secondary';
     remove.textContent = '移除檔案 2';
     remove.disabled = !second.book || second.busy;
-    remove.onclick = () => { second.book = second.file = null; second.sheet = 0; second.error = ''; render(); };
+    remove.onclick = () => {
+      const filename = second.file?.name;
+      second.book = second.file = null; second.sheet = 0; second.error = '';
+      if (window.nrcanProjectSourceRemoved) window.nrcanProjectSourceRemoved('discharge', 2, filename);
+      else render();
+    };
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = '.xlsx,.xls,.csv';

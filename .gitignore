@@ -13,6 +13,7 @@
 !/windows-desktop/.gitignore
 !/windows-desktop/README.md
 !/windows-desktop/*.cjs
+!/windows-desktop/*.nsh
 !/windows-desktop/desktop-bridge.js
 !/windows-desktop/package.json
 !/windows-desktop/package-lock.json

@@ -23,6 +23,21 @@ const { createProjectStore } = require('../project-store.cjs');
   assert.equal(replacement.samples[1].charge.fields.e24, '5.519');
   assert.throws(() => core.assign(project, 'charge', 1, {}, {}, { customer: 'other', inputVoltage: 115 }), /新專案/);
 
+  let linked = core.fresh('來源連動');
+  linked = core.assign(linked, 'charge', 1, { e24: '5.519', pm: '0.123' }, { name: 'same.csv', system: 'WT1', importSlot: 1 }, settings);
+  linked = core.assign(linked, 'charge', 2, { e24: '6.520', pm: '0.124' }, { name: 'same.csv', system: 'WT2', importSlot: 2 }, settings);
+  linked = core.assign(linked, 'discharge', 1, { energy: '2.500' }, { name: 'discharge.csv', importSlot: 1 }, settings);
+  const cleared = core.clearSource(linked, 'charge', 1, 'same.csv');
+  assert(cleared.changed);
+  assert.equal(cleared.project.samples[0].charge, null, 'removing 01 file 1 clears its 04 Sample data');
+  assert.equal(cleared.project.samples[1].charge.fields.e24, '6.520', 'same-named 01 file 2 remains linked');
+  assert.equal(cleared.project.samples[0].discharge.fields.energy, '2.500', '02 data remains');
+  assert.equal(core.clearSource(cleared.project, 'charge', 2, 'same.csv').project.samples[1].charge, null);
+  const legacy = core.assign(core.fresh(), 'standby', 1, { power: '0.01' }, { name: 'old.csv', system: 'WT1' }, settings);
+  assert.equal(core.clearSource(legacy, 'standby', 1, 'old.csv').project.samples[0].standby, null, 'older projects without slot metadata also clear');
+  const legacySecond = core.assign(legacy, 'standby', 2, { power: '0.02' }, { name: 'old.csv', system: 'WT2' }, settings);
+  assert.equal(core.clearSource(legacySecond, 'standby', 1, 'old.csv', 'old.csv').project.samples[1].standby.fields.power, '0.02', 'same-named older WT2 remains');
+
   project.rawData = 'PRIVATE RAW CONTENT';
   project.samples[0].charge.rawData = 'PRIVATE RAW CONTENT';
   const directory = await fsp.mkdtemp(path.join(__dirname, 'project-store-test-'));

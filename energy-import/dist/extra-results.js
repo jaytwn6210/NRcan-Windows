@@ -25,6 +25,10 @@ const extraReports={
 };
 function extraDisplayedNumber(field){return Number.isFinite(field?.displayValue)?field.displayValue:chargeNumeric(field?.value)}
 function formatStandbyAnalysis(values){
+ if(values.available===false){
+  for(const id of ['date','duration','power','note','cfMin','cfMax','thd','cf','pf','mcr','upc','uma','uncertainty','upcMeasured','judgment'])values[id]={ref:'',mode:'computed',value:null,text:'—'};
+  return values;
+ }
  values.power=formatReportValue(values.power,4,{minimum:0.0001});
  for(const id of ['thd','cfMin','cfMax','cf','pf'])values[id]=formatReportValue(values[id],3);
  const power=extraDisplayedNumber(values.power),cf=extraDisplayedNumber(values.cf),pf=extraDisplayedNumber(values.pf);

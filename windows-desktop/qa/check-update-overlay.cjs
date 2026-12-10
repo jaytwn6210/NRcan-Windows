@@ -48,6 +48,16 @@ onReady();
   assert(panel && button && styles);
   assert.match(styles.textContent, /transition:width/);
   assert.match(styles.textContent, /desktop-update-sheen/);
+  assert.match(styles.textContent, /\.desktop-version-panel:hover[^}]*border-color:var\(--desktop-hover-border\)/);
+  assert.match(styles.textContent, /\.desktop-update-progress:hover[^}]*0 24px 70px #09223488/);
+  assert.match(styles.textContent, /\.desktop-update-metric:hover[^}]*box-shadow:/);
+  assert.match(styles.textContent, /prefers-color-scheme:dark/);
+  assert.match(styles.textContent, /transition:border-color \.2s ease,box-shadow \.2s ease/);
+  assert.equal(require('../package.json').build.nsis.runAfterFinish, true);
+  assert.equal(require('../package.json').build.nsis.include, 'installer.nsh');
+  const installer = fs.readFileSync(path.resolve(__dirname, '..', 'installer.nsh'), 'utf8');
+  assert.match(installer, /MUI_FINISHPAGE_SHOWREADME_TEXT "移除桌面捷徑"/);
+  assert.match(installer, /!ifndef BUILD_UNINSTALLER/);
   assert.equal(panel.style.display, 'none');
 
   button.listeners.click();

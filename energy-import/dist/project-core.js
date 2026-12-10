@@ -48,6 +48,7 @@
           source: {
             name: short(source.name, 200), sheet: short(source.sheet, 100),
             system: ['WT1', 'WT2'].includes(source.system) ? source.system : '',
+            importSlot: [1, 2].includes(Number(source.importSlot)) ? Number(source.importSlot) : null,
             cutoffVoltage: short(source.cutoffVoltage, 32), importedAt: date(source.importedAt)
           }
         };
@@ -67,6 +68,7 @@
       fields: Object.fromEntries(fieldIds[page].map(id => [id, short(fields[id], 200)])),
       source: {
         name: short(source.name, 200), sheet: short(source.sheet, 100), system: source.system || '',
+        importSlot: [1, 2].includes(Number(source.importSlot)) ? Number(source.importSlot) : null,
         cutoffVoltage: short(source.cutoffVoltage, 32), importedAt: new Date().toISOString()
       }
     };
@@ -83,6 +85,24 @@
       duration: ['24', '24', '24'], off: ['--', '--', '--'], found: {}
     };
   }
+  function clearSource(project, page, importSlot, filename, otherSourceFilename = '') {
+    if (!pages.includes(page) || ![1, 2].includes(importSlot)) throw Error('來源位置不正確。');
+    const next = normalize(project);
+    let changed = false;
+    for (const [index, sample] of next.samples.entries()) {
+      const entry = sample[page];
+      if (!entry) continue;
+      const source = entry.source;
+      const legacyMatch = source.importSlot === null && filename && source.name === filename &&
+        (otherSourceFilename !== filename || (page === 'discharge' ? index + 1 === importSlot : source.system === 'WT' + importSlot));
+      if (source.importSlot === importSlot || legacyMatch) {
+        sample[page] = null;
+        changed = true;
+      }
+    }
+    if (changed) next.updatedAt = new Date().toISOString();
+    return { project: next, changed };
+  }
   function missing(project) {
     const clean = normalize(project), values = calculatorValues(clean), absent = [];
     if (!clean.settings.customer) absent.push('客戶');
@@ -98,5 +118,5 @@
     if (complete < 2) absent.push('至少需要 2 組完整 Sample（每組需有 01 E24／Pm、02 Eb、03 Psb）');
     return absent;
   }
-  return { schemaVersion, fieldIds, pages, fresh, normalize, assign, calculatorValues, missing, validNumber };
+  return { schemaVersion, fieldIds, pages, fresh, normalize, assign, clearSource, calculatorValues, missing, validNumber };
 });

@@ -103,7 +103,7 @@ function renderBackendResults(){
  }
  for(const field of ['eb','e24','pm','psb'])setBackendValue(host.querySelector('[data-backend-average="'+field+'"]'),averages[field]==='--'?'—':averages[field]);
  setBackendValue(host.querySelector('[data-backend-summary="battery-voltage"]'),voltage===null?'—':calculatorRoundedText(voltage,2));
- setBackendValue(host.querySelector('[data-backend-summary="duration"]'),'24');
+ setBackendValue(host.querySelector('[data-backend-summary="duration"]'),state.calculator.book?'24':'—');
  setBackendValue(host.querySelector('[data-backend-summary="sample-quantity"]'),usage.sampleQuantity?String(usage.sampleQuantity):'—');
  setBackendValue(host.querySelector('[data-backend-summary="battery-capacity"]'),averages.eb==='--'?'—':averages.eb);
  for(const control of host.querySelectorAll('[data-backend-profile]'))setBackendValue(control,usage[control.dataset.backendProfile]??'—');

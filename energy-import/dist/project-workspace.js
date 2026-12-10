@@ -143,6 +143,15 @@
     state.calculator.file = hasData ? { name: '專案結果（內部連動）', size: 0 } : null;
     render();
   }
+  window.nrcanProjectSourceRemoved = function (page, importSlot, filename) {
+    const otherFilename = importSlot === 1 ? state[page].second?.file?.name : state[page].file?.name;
+    const result = core.clearSource(project, page, importSlot, filename, otherFilename);
+    if (!result.changed) { render(); return; }
+    project = result.project;
+    syncCalculator();
+    scheduleSave();
+    notify(`已同步清除 04 中來自 ${page === 'charge' ? '01' : page === 'discharge' ? '02' : '03'} 檔案 ${importSlot} 的資料。`);
+  };
   function clearCurrentImports() {
     for (const page of core.pages) {
       state[page].book = null;
@@ -262,6 +271,7 @@
       const sheet = source.book.SheetNames[source.sheet] || '';
       project = core.assign(project, page, number, fields, {
         name: source.file?.name || '', sheet, system: systemValue,
+        importSlot: source === state[page].second ? 2 : page === 'discharge' ? Number(dischargeSource.value) : 1,
         cutoffVoltage: page === 'discharge' ? state.discharge.cutoffVoltage : ''
       }, testSettings);
       syncCalculator();
@@ -278,6 +288,7 @@
       const fields = Object.fromEntries(['energy', 'date', 'duration', 'current', 'note', 'end'].map(id => [id, result[id]?.text || '']));
       project = core.assign(project, 'discharge', slot, fields, {
         name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '',
+        importSlot: slot,
         cutoffVoltage: state.discharge.cutoffVoltage
       }, testSettings);
       syncCalculator();
@@ -294,13 +305,21 @@
       const required = page === 'charge' ? ['e24', 'pm'] : ['power'];
       if (required.some(id => !core.validNumber(fields[id]))) throw Error('必要數值尚未有效，原有 Sample 2 已保留。');
       project = core.assign(project, page, 2, fields, {
-        name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: 'WT2'
+        name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: 'WT2', importSlot: 2
       }, testSettings);
       syncCalculator();
       scheduleSave();
       notify(`${page === 'charge' ? '01' : '03'} WT2 已自動連動 Sample 2。`);
     } catch (error) { notify(`WT2 未加入專案：${error.message}`, true); }
   });
+  const projectRemove = removeImportedFile;
+  removeImportedFile = function (target = current) {
+    const filename = state[target]?.file?.name;
+    const hadBook = !!state[target]?.book;
+    const result = projectRemove(target);
+    if (target === 'discharge' && hadBook) window.nrcanProjectSourceRemoved(target, 1, filename);
+    return result;
+  };
   const projectImport = importFile;
   importFile = async function (file, target = current) {
     const result = await projectImport(file, target);
@@ -316,7 +335,7 @@
         const required = target === 'charge' ? ['e24', 'pm'] : ['power'];
         if (required.some(id => !core.validNumber(fields[id]))) continue;
         project = core.assign(project, target, number, fields, {
-          name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: systemName
+          name: source.file?.name || '', sheet: source.book.SheetNames[source.sheet] || '', system: systemName, importSlot: 1
         }, testSettings);
         updated.push(number);
       } catch (error) { notify(`${target === 'charge' ? '01' : '03'} ${systemName} 未加入專案：${error.message}`, true); }

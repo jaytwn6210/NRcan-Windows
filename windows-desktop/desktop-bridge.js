@@ -94,7 +94,16 @@
     button.style.cssText = 'padding:5px 10px;border:1px solid #aebbc4;border-radius:5px;background:#fff;color:#153e5c;cursor:pointer';
     const updateStyles = document.createElement('style');
     updateStyles.textContent = `
+      :root{--desktop-hover-border:#2879b1;--desktop-hover-ring:#2879b126;--desktop-hover-shadow:#155b8b1a;--desktop-update-hover-border:#75dfe1;--desktop-update-hover-ring:#75dfe12e}
+      @media(prefers-color-scheme:dark){:root{--desktop-hover-border:#64b6e4;--desktop-hover-ring:#64b6e433;--desktop-hover-shadow:#64b6e422;--desktop-update-hover-border:#9af3ed;--desktop-update-hover-ring:#9af3ed38}}
+      .desktop-version-panel{transition:border-color .2s ease,box-shadow .2s ease}
+      .desktop-version-panel:hover,.desktop-version-panel:focus-within{border-color:var(--desktop-hover-border)!important;box-shadow:0 0 0 3px var(--desktop-hover-ring),0 5px 16px var(--desktop-hover-shadow)}
+      .desktop-version-panel button{transition:border-color .2s ease,box-shadow .2s ease}
+      .desktop-version-panel button:not(:disabled):hover,.desktop-version-panel button:focus-visible{border-color:var(--desktop-hover-border)!important;box-shadow:0 0 0 3px var(--desktop-hover-ring),0 4px 12px var(--desktop-hover-shadow)}
       .desktop-update-progress{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;width:min(470px,calc(100vw - 32px));box-sizing:border-box;padding:28px;border:1px solid #4c7088;border-radius:20px;background:linear-gradient(145deg,#102638,#142f43 62%,#183a4c);box-shadow:0 24px 70px #09223488,0 0 0 6px #a6e9ed1a;color:#f5fcff;font:14px/1.5 Arial,sans-serif}
+      .desktop-update-progress,.desktop-update-metric,.desktop-update-dismiss{transition:border-color .2s ease,box-shadow .2s ease}
+      .desktop-update-progress:hover{border-color:var(--desktop-update-hover-border);box-shadow:0 24px 70px #09223488,0 0 0 6px #a6e9ed1a,0 0 0 10px var(--desktop-update-hover-ring)}
+      .desktop-update-metric:hover,.desktop-update-dismiss:hover,.desktop-update-dismiss:focus-visible{border-color:var(--desktop-update-hover-border);box-shadow:0 0 0 3px var(--desktop-update-hover-ring),0 5px 16px #091f3466}
       .desktop-update-progress *{box-sizing:border-box}
       .desktop-update-kicker{display:flex;align-items:center;gap:9px;color:#9fe7e8;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
       .desktop-update-kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:#5fe2d9;box-shadow:0 0 14px #5fe2d9;animation:desktop-update-pulse 1.7s ease-in-out infinite}
@@ -110,7 +119,6 @@
       .desktop-update-metric-value{display:block;margin-top:3px;color:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
       .desktop-update-note{margin-top:17px;color:#a9c0ce;font-size:12px}
       .desktop-update-dismiss{margin-top:18px;padding:8px 15px;border:1px solid #72d8dd;border-radius:8px;background:#1c6474;color:#fff;font:inherit;cursor:pointer}
-      .desktop-update-dismiss:hover{background:#26798a}
       @keyframes desktop-update-sheen{to{transform:translateX(100%)}}
       @keyframes desktop-update-pulse{50%{opacity:.35;box-shadow:0 0 3px #5fe2d9}}
       @media(prefers-reduced-motion:reduce){.desktop-update-fill{transition:none}.desktop-update-fill::after,.desktop-update-kicker::before{animation:none}}
