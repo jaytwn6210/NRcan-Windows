@@ -2,7 +2,7 @@ const assert = require('assert');
 const { EventEmitter } = require('events');
 const { createUpdateManager, CHECK_INTERVAL_MS, INSTALL_HANDOFF_DELAY_MS } = require('../updater.cjs');
 
-function fixture({ env = {}, packaged = true, answer = 1 } = {}) {
+function fixture({ env = {}, packaged = true } = {}) {
   const handlers = new Map();
   const messages = [];
   const updater = new EventEmitter();
@@ -14,7 +14,6 @@ function fixture({ env = {}, packaged = true, answer = 1 } = {}) {
   const manager = createUpdateManager({
     app: { isPackaged: packaged, getVersion: () => '1.0.0' },
     ipcMain: { handle: (name, handler) => handlers.set(name, handler) },
-    dialog: { showMessageBox: async () => ({ response: answer }) },
     autoUpdater: updater,
     getWindows: () => [{ isDestroyed: () => false, webContents: { send: (_channel, message) => messages.push(message) } }],
     env,
@@ -53,10 +52,13 @@ async function nextTick() { await new Promise(resolve => setImmediate(resolve));
   };
   await available.manager.check();
   await nextTick();
-  assert.equal(available.manager.getStatus().state, 'installing');
+  assert.equal(available.manager.getStatus().state, 'ready');
   assert.equal(available.timers[0].delay, INSTALL_HANDOFF_DELAY_MS);
   assert.equal(available.updater.installed, undefined);
   available.timers[0].callback();
+  assert.equal(available.manager.getStatus().state, 'installing');
+  assert.equal(available.timers[1].delay, INSTALL_HANDOFF_DELAY_MS);
+  available.timers[1].callback();
   assert.deepEqual(available.updater.installed, { silent: true, forceRunAfter: false });
 
   const deferred = fixture();
@@ -64,6 +66,10 @@ async function nextTick() { await new Promise(resolve => setImmediate(resolve));
   await nextTick();
   assert.equal(deferred.manager.getStatus().state, 'available');
   assert.equal(deferred.updater.installed, undefined);
+  let manualDownloads = 0;
+  deferred.updater.downloadUpdate = async () => { manualDownloads++; };
+  await deferred.handlers.get('update:download')();
+  assert.equal(manualDownloads, 1);
 
   const failed = fixture();
   failed.updater.checkForUpdates = async () => { throw new Error('offline'); };
@@ -82,7 +88,7 @@ async function nextTick() { await new Promise(resolve => setImmediate(resolve));
     await nextTick();
   } finally { console.error = oldError; }
   assert.equal(downloadFailed.manager.getStatus().state, 'error');
-  assert.match(downloadFailed.manager.getStatus().message, /仍可正常使用/);
+  assert.match(downloadFailed.manager.getStatus().message, /重試/);
   assert.equal(downloadFailed.updater.installed, undefined);
   console.log('PASS: version, optional update, download/install, offline, failed download, and portable states.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

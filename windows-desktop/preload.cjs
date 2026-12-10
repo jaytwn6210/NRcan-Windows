@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('desktopWordFiles', {
 contextBridge.exposeInMainWorld('desktopApp', {
   getInfo: () => ipcRenderer.invoke('app:info'),
   checkForUpdates: () => ipcRenderer.invoke('update:check'),
+  downloadUpdate: () => ipcRenderer.invoke('update:download'),
   onUpdateStatus: callback => {
     const listener = (_event, status) => callback(status);
     ipcRenderer.on('update:status', listener);

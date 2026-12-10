@@ -17,14 +17,17 @@ function element(tag) {
 }
 
 const aside = element('aside');
+const headerActions = element('div');
+headerActions.prepend = function (child) { this.children.unshift(child); };
 const body = element('body');
 let onReady;
 let onStatus;
 let checks = 0;
+let downloads = 0;
 const document = {
   body,
   documentElement: { dataset: {} },
-  querySelector: selector => selector === 'aside' ? aside : null,
+  querySelector: selector => selector === 'main header .header-actions' ? headerActions : null,
   createElement: element,
   addEventListener: (name, listener) => { if (name === 'DOMContentLoaded') onReady = listener; }
 };
@@ -33,6 +36,7 @@ const window = {
   desktopApp: {
     getInfo: async () => ({ version: '1.0.3', updatesSupported: true, updateStatus: { state: 'idle', message: '準備檢查更新' } }),
     checkForUpdates: async () => { checks++; },
+    downloadUpdate: async () => { downloads++; },
     onUpdateStatus: listener => { onStatus = listener; }
   }
 };
@@ -48,7 +52,7 @@ onReady();
   assert(panel && button && styles);
   assert.match(styles.textContent, /transition:width/);
   assert.match(styles.textContent, /desktop-update-sheen/);
-  assert.match(styles.textContent, /\.desktop-version-panel:hover[^}]*border-color:var\(--desktop-hover-border\)/);
+  assert.match(styles.textContent, /\.desktop-version-control button:not\(:disabled\):hover[^}]*border-color:var\(--desktop-hover-border\)/);
   assert.match(styles.textContent, /\.desktop-update-progress:hover[^}]*0 24px 70px #09223488/);
   assert.match(styles.textContent, /\.desktop-update-metric:hover[^}]*box-shadow:/);
   assert.match(styles.textContent, /prefers-color-scheme:dark/);
@@ -59,11 +63,20 @@ onReady();
   assert.match(installer, /MUI_FINISHPAGE_SHOWREADME_TEXT "移除桌面捷徑"/);
   assert.match(installer, /!ifndef BUILD_UNINSTALLER/);
   assert.equal(panel.style.display, 'none');
+  assert.equal(headerActions.children[0].className, 'desktop-version-control');
+  assert.equal(headerActions.children[0].children[0].textContent, 'v1.0.3');
 
   button.listeners.click();
   assert.equal(checks, 1);
   assert.equal(panel.style.display, 'block');
   assert.equal(panel.children[1].textContent, '正在檢查更新');
+
+  onStatus({ state: 'available', message: '發現新版 v1.0.4', version: '1.0.4' });
+  assert.equal(panel.children[1].textContent, '發現新版本 1.0.4');
+  assert.equal(panel.children[7].textContent, '下載並安裝');
+  assert.equal(panel.children[2].textContent, '目前版本 v1.0.3，可更新至 v1.0.4。');
+  panel.children[7].listeners.click();
+  assert.equal(downloads, 1);
 
   onStatus({ state: 'downloading', message: '正在下載 v1.0.3', version: '1.0.3' });
   assert.equal(panel.children[3].textContent, '—');
@@ -81,7 +94,7 @@ onReady();
 
   onStatus({ state: 'ready', message: '新版 v1.0.3 已下載', version: '1.0.3' });
   assert.equal(panel.children[1].textContent, '下載完成，更新已就緒');
-  assert.equal(panel.children[7].style.display, 'inline-block');
+  assert.equal(panel.children[7].style.display, 'none');
 
   onStatus({ state: 'installing', message: '正在啟動 v1.0.3 安裝程式', version: '1.0.3' });
   assert.equal(panel.children[4].style.display, 'none');
